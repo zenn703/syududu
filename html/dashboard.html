@@ -1,0 +1,160 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - Yayaa 💕</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet" />
+  <script>
+    if (!sessionStorage.getItem("authenticated")) {
+      window.location.replace("login.html");
+    }
+  </script>
+</head>
+<body class="dashboard-body">
+
+  <div class="lang-switcher">
+    <button class="lang-btn" id="btnID" onclick="setLanguage('id')" aria-label="Bahasa Indonesia">🇮🇩 ID</button>
+    <button class="lang-btn" id="btnEN" onclick="setLanguage('en')" aria-label="English">🇺🇸 EN</button>
+  </div>
+
+  <div class="bg-deco">
+    <span class="deco-heart">💕</span>
+    <span class="deco-heart">🌸</span>
+    <span class="deco-heart">✨</span>
+    <span class="deco-heart">💖</span>
+    <span class="deco-heart">🌷</span>
+    <span class="deco-heart">💗</span>
+  </div>
+
+  <div class="page-wrapper">
+    <div class="dashboard-card">
+
+      <div class="dash-header">
+        <div class="dash-avatar">🎀</div>
+        <h1 class="dash-greeting" data-i18n="dashGreeting">Selamat Datangggg Yayaaaa 🩷❤️💕</h1>
+        <p class="dash-sub" data-i18n="dashSub">ulululu kesayangannya Zenn 🌸</p>
+      </div>
+
+      <div class="dash-content">
+
+        <div class="dash-card-item dash-card-clickable" id="specialMsgCard" role="button" tabindex="0" aria-haspopup="dialog">
+          <span class="dash-card-icon">💌</span>
+          <div class="dash-card-text">
+            <h3 data-i18n="dashCard1Title">Pesan Spesial</h3>
+            <p data-i18n="dashCard1Desc">Kamu adalah yang paling spesial buat Zenn 💖</p>
+          </div>
+          <span class="dash-card-arrow">→</span>
+        </div>
+
+        <div class="dash-card-item dash-card-clickable" id="zenMsgCard" role="button" tabindex="0" aria-haspopup="dialog">
+          <span class="dash-card-icon">🌷</span>
+          <div class="dash-card-text">
+            <h3 data-i18n="dashCard2Title">Pesan dari Zenn</h3>
+            <p data-i18n="dashCard2Desc">Ada pesan spesial buat kamu~ 🌷</p>
+          </div>
+          <span class="dash-card-arrow">→</span>
+        </div>
+
+        <div class="dash-card-item dash-card-clickable" id="bonusCard" role="button" tabindex="0" aria-haspopup="dialog">
+          <span class="dash-card-icon">✨</span>
+          <div class="dash-card-text">
+            <h3 data-i18n="dashCard3Title">Bonuss :p</h3>
+            <p data-i18n="dashCard3Desc">Terus bersinar ya, Yayaaa~ ✨💕</p>
+          </div>
+          <span class="dash-card-arrow">→</span>
+        </div>
+
+      </div>
+
+      <button class="btn-logout" id="logoutBtn">
+        <span data-i18n="logoutBtn">Keluar</span>
+        <span>🚪</span>
+      </button>
+
+    </div>
+  </div>
+
+  <!-- MODAL PESAN SPESIAL -->
+  <div class="modal-overlay" id="specialMsgModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose" aria-label="Tutup">✕</button>
+      <div class="modal-header">
+        <span class="modal-emoji">💌</span>
+        <h2 class="modal-title" id="modalTitle">Pesan dari Zenn</h2>
+        <div class="modal-hearts"><span>💕</span><span>🌸</span><span>💖</span></div>
+      </div>
+      <div class="modal-body">
+        <p class="modal-message">
+          Yayaaaaa sudahh 2 bulann kitaa kenall melewatii susahh senanggg bahkann yaaa kayaa mau lost contact tapii kitaa ada selaluu punyaa caranyaa masing masing, maaf jugaa selamaa 2 bulann iniii sifatt zenn kee yayaaa apalagii pass awall awall kayaaaa terlaluu kurangg bagusss, maaf jugaaa zenn duluu kayanyaaa nge bentak yayaaaa, kayaa marahinn yayaaaa, dann mengaturr yayaaaa 😢
+        </p>
+        <p class="modal-message modal-message--love">
+          zenn mauu berterimaa kasii keee yayaaaaaaaa love uuuuu 💖💖💖
+        </p>
+      </div>
+      <div class="modal-footer">
+        <span class="modal-from">— Zenn 🌸</span>
+        <button class="modal-btn-close" id="modalBtnClose">Makasiii Zenn~ 💕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL BONUS GALERI FOTO -->
+  <div class="modal-overlay" id="bonusModal" role="dialog" aria-modal="true" aria-labelledby="bonusModalTitle">
+    <div class="modal-box modal-box--gallery">
+      <button class="modal-close" id="bonusModalClose" aria-label="Tutup">✕</button>
+      <div class="modal-header">
+        <span class="modal-emoji">🎀</span>
+        <h2 class="modal-title" id="bonusModalTitle">Bonuss~~ 💕</h2>
+        <div class="modal-hearts"><span>✨</span><span>💖</span><span>🌸</span></div>
+      </div>
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- Foto dimuat otomatis oleh app.js -->
+      </div>
+      <div class="modal-footer" style="justify-content:center; margin-top:16px;">
+        <button class="modal-btn-close" id="bonusModalBtnClose">Uwuu cantiknyaa~ 💕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PESAN DARI ZENN -->
+  <div class="modal-overlay" id="zenMsgModal" role="dialog" aria-modal="true" aria-labelledby="zenModalTitle">
+    <div class="modal-box">
+      <button class="modal-close" id="zenModalClose" aria-label="Tutup">✕</button>
+      <div class="modal-header">
+        <span class="modal-emoji">🌷</span>
+        <h2 class="modal-title" id="zenModalTitle">Dari Zenn, buat Yayaa 💕</h2>
+        <div class="modal-hearts"><span>🌸</span><span>💗</span><span>🌷</span></div>
+      </div>
+      <div class="modal-body">
+        <p class="modal-message">
+          zenn tauuu yayaa selaluu sedihh ngerasaa sendiriann, di real life selalu di salahinn, semogaaaa yayaaaa terusss kuatttt kalauuu sudaaa mulaii tidaa kuat adaa zenn di sini hihihih 🥺💕
+        </p>
+        <p class="modal-message modal-message--love">
+          love u sayang 💖💖💖
+        </p>
+      </div>
+      <div class="modal-footer">
+        <span class="modal-from">— Zenn 🌷</span>
+        <button class="modal-btn-close" id="zenModalBtnClose">Makasiii Zenn 🥺💕</button>
+      </div>
+    </div>
+  </div>
+
+    <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Tutup">✕</button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Sebelumnya">‹</button>
+    <div class="lightbox-img-wrap">
+      <img class="lightbox-img" id="lightboxImg" src="" alt="Foto Yayaa" />
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Berikutnya">›</button>
+  </div>
+
+  <script src="../js/app.js"></script>
+</body>
+</html>

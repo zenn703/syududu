@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="pageTitle">Login - Yayaa</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Language Switcher -->
+  <div class="lang-switcher">
+    <button class="lang-btn" id="btnID" onclick="setLanguage('id')" aria-label="Bahasa Indonesia">🇮🇩 ID</button>
+    <button class="lang-btn" id="btnEN" onclick="setLanguage('en')" aria-label="English">🇺🇸 EN</button>
+  </div>
+
+  <!-- Dekorasi latar -->
+  <div class="bg-deco">
+    <span class="deco-heart">💕</span>
+    <span class="deco-heart">🌸</span>
+    <span class="deco-heart">✨</span>
+    <span class="deco-heart">💖</span>
+    <span class="deco-heart">🌷</span>
+    <span class="deco-heart">💗</span>
+  </div>
+
+  <!-- Wrapper utama -->
+  <div class="page-wrapper">
+    <div class="login-card">
+
+      <!-- Pesan sambutan -->
+      <div class="welcome-section">
+        <h1 class="welcome-title" data-i18n="welcomeTitle">Welcome Yayaaa Kesayangannya Zenn 💕</h1>
+        <p class="welcome-subtitle" data-i18n="welcomeSubtitle">Senang kamu hadir~ masuk dulu ya 🌸</p>
+      </div>
+
+      <!-- Divider -->
+      <div class="divider">
+        <span>✿</span>
+      </div>
+
+      <!-- Form Login -->
+      <form id="loginForm" novalidate>
+
+        <div class="input-group">
+          <label for="username" class="input-label" data-i18n="usernameLabel">Username</label>
+          <div class="input-wrapper">
+            <span class="input-icon">👤</span>
+            <input
+              type="text"
+              id="username"
+              class="input-field"
+              data-i18n-placeholder="usernamePlaceholder"
+              placeholder="Masukkan username"
+              autocomplete="username"
+            />
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="password" class="input-label" data-i18n="passwordLabel">Password</label>
+          <div class="input-wrapper">
+            <span class="input-icon">🔒</span>
+            <input
+              type="password"
+              id="password"
+              class="input-field"
+              data-i18n-placeholder="passwordPlaceholder"
+              placeholder="Masukkan password"
+              autocomplete="current-password"
+            />
+            <button type="button" class="toggle-pw" id="togglePw" aria-label="Tampilkan password">👁️</button>
+          </div>
+        </div>
+
+        <!-- Pesan error -->
+        <p class="error-msg" id="errorMsg" role="alert" aria-live="polite"></p>
+
+        <!-- Tombol submit -->
+        <button type="submit" class="btn-login" id="btnLogin">
+          <span data-i18n="loginBtn">Masuk</span>
+          <span class="btn-icon">→</span>
+        </button>
+
+      </form>
+
+      <!-- Footer card -->
+      <p class="card-footer">
+        <span data-i18n="footerText">Dibuat dengan</span> 💖 <span data-i18n="footerFor">untuk Yayaa</span>
+      </p>
+
+    </div>
+  </div>
+
+  <script src="../js/app.js"></script>
+</body>
+</html>

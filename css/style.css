@@ -1,0 +1,932 @@
+/* =============================================
+   CSS Variables — Palet Warna Pink
+   ============================================= */
+:root {
+  --color-bg: #FFB6C1;          /* light pink — latar utama */
+  --color-bg-alt: #ffd6e0;      /* pink lebih terang untuk variasi */
+  --color-card: #fff0f5;        /* card background */
+  --color-card-border: #f7c5d5; /* border card */
+  --color-primary: #e75480;     /* dark pink — tombol utama */
+  --color-primary-hover: #c73866;
+  --color-primary-light: #fce4ec;
+  --color-text: #5a2d3f;        /* teks utama */
+  --color-text-light: #9e6477;  /* teks sekunder */
+  --color-error: #c0392b;
+  --color-error-bg: #fdecea;
+  --color-success: #27ae60;
+  --color-white: #ffffff;
+  --shadow-card: 0 8px 32px rgba(231, 84, 128, 0.18), 0 2px 8px rgba(231, 84, 128, 0.10);
+  --shadow-btn: 0 4px 14px rgba(231, 84, 128, 0.35);
+  --radius-card: 24px;
+  --radius-input: 12px;
+  --radius-btn: 50px;
+  --font-main: 'Quicksand', 'Segoe UI', sans-serif;
+  --font-display: 'Pacifico', cursive;
+  --transition: 0.25s ease;
+}
+
+/* =============================================
+   Reset & Base
+   ============================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: var(--font-main);
+  font-size: 16px;
+  color: var(--color-text);
+}
+
+body {
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(255, 182, 193, 0.9) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(255, 192, 203, 0.8) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(255, 214, 224, 0.5) 0%, transparent 70%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* =============================================
+   Dekorasi Background (floating emoji)
+   ============================================= */
+.bg-deco {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.deco-heart {
+  position: absolute;
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  opacity: 0.25;
+  animation: floatDeco 8s ease-in-out infinite;
+}
+
+.deco-heart:nth-child(1) { top: 8%;  left: 7%;  animation-delay: 0s;    font-size: 2.2rem; }
+.deco-heart:nth-child(2) { top: 15%; right: 10%; animation-delay: 1.5s; font-size: 1.8rem; }
+.deco-heart:nth-child(3) { top: 55%; left: 4%;  animation-delay: 3s;   font-size: 1.5rem; }
+.deco-heart:nth-child(4) { bottom: 15%; right: 7%;  animation-delay: 0.8s; font-size: 2rem; }
+.deco-heart:nth-child(5) { bottom: 8%;  left: 15%; animation-delay: 2.2s; font-size: 1.6rem; }
+.deco-heart:nth-child(6) { top: 38%; right: 5%; animation-delay: 4s;   font-size: 1.4rem; }
+
+@keyframes floatDeco {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33%       { transform: translateY(-18px) rotate(8deg); }
+  66%       { transform: translateY(10px) rotate(-6deg); }
+}
+
+/* =============================================
+   Language Switcher
+   ============================================= */
+.lang-switcher {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  z-index: 100;
+  display: flex;
+  gap: 8px;
+}
+
+.lang-btn {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid var(--color-card-border);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-family: var(--font-main);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.lang-btn:hover,
+.lang-btn.active {
+  background: var(--color-primary);
+  color: var(--color-white);
+  border-color: var(--color-primary);
+  transform: translateY(-1px);
+}
+
+/* =============================================
+   Page Wrapper — Layout Utama
+   ============================================= */
+.page-wrapper {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px 40px;
+}
+
+/* =============================================
+   Login Card
+   ============================================= */
+.login-card {
+  background: var(--color-card);
+  border: 1.5px solid var(--color-card-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 44px 40px 36px;
+  width: 100%;
+  max-width: 420px;
+  backdrop-filter: blur(4px);
+  animation: slideUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(32px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* =============================================
+   Welcome Section
+   ============================================= */
+.welcome-section {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.welcome-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 4vw, 1.75rem);
+  color: var(--color-primary);
+  line-height: 1.3;
+  margin-bottom: 8px;
+  text-shadow: 0 2px 8px rgba(231, 84, 128, 0.2);
+}
+
+.welcome-subtitle {
+  font-size: 0.95rem;
+  color: var(--color-text-light);
+  font-weight: 500;
+}
+
+/* =============================================
+   Divider
+   ============================================= */
+.divider {
+  text-align: center;
+  margin: 16px 0 24px;
+  position: relative;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 38%;
+  height: 1px;
+  background: var(--color-card-border);
+}
+
+.divider::before { left: 0; }
+.divider::after  { right: 0; }
+
+.divider span {
+  font-size: 1.1rem;
+  color: var(--color-primary);
+  position: relative;
+  z-index: 1;
+  background: var(--color-card);
+  padding: 0 8px;
+}
+
+/* =============================================
+   Input Group & Fields
+   ============================================= */
+.input-group {
+  margin-bottom: 18px;
+}
+
+.input-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 7px;
+  letter-spacing: 0.03em;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 14px;
+  font-size: 1rem;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.input-field {
+  width: 100%;
+  padding: 12px 44px 12px 42px;
+  background: var(--color-white);
+  border: 1.5px solid var(--color-card-border);
+  border-radius: var(--radius-input);
+  font-family: var(--font-main);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-text);
+  outline: none;
+  transition: var(--transition);
+}
+
+.input-field::placeholder {
+  color: #d4a0b0;
+  font-weight: 400;
+}
+
+.input-field:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(231, 84, 128, 0.15);
+  background: #fff8fa;
+}
+
+.input-field.error-input {
+  border-color: var(--color-error);
+  box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.12);
+}
+
+/* Toggle show/hide password */
+.toggle-pw {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 4px;
+  color: var(--color-text-light);
+  transition: var(--transition);
+  line-height: 1;
+}
+
+.toggle-pw:hover { transform: scale(1.15); }
+
+/* =============================================
+   Error Message
+   ============================================= */
+.error-msg {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-error);
+  background: var(--color-error-bg);
+  border-radius: 8px;
+  padding: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, padding 0.3s ease, margin 0.3s ease;
+  margin-bottom: 0;
+}
+
+.error-msg.visible {
+  padding: 10px 14px;
+  max-height: 80px;
+  margin-bottom: 14px;
+}
+
+/* =============================================
+   Login Button
+   ============================================= */
+.btn-login {
+  width: 100%;
+  padding: 14px 24px;
+  background: linear-gradient(135deg, var(--color-primary), #f06292);
+  color: var(--color-white);
+  border: none;
+  border-radius: var(--radius-btn);
+  font-family: var(--font-main);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: var(--shadow-btn);
+  transition: var(--transition);
+  margin-top: 4px;
+}
+
+.btn-login:hover {
+  background: linear-gradient(135deg, var(--color-primary-hover), var(--color-primary));
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(231, 84, 128, 0.45);
+}
+
+.btn-login:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-btn);
+}
+
+.btn-icon {
+  font-style: normal;
+  font-size: 1.1rem;
+  transition: transform var(--transition);
+}
+
+.btn-login:hover .btn-icon {
+  transform: translateX(4px);
+}
+
+/* =============================================
+   Card Footer
+   ============================================= */
+.card-footer {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.8rem;
+  color: var(--color-text-light);
+}
+
+/* =============================================
+   Dashboard — Body & Card
+   ============================================= */
+.dashboard-body {
+  background-color: var(--color-bg-alt);
+  background-image:
+    radial-gradient(circle at 15% 25%, rgba(255, 182, 193, 0.85) 0%, transparent 50%),
+    radial-gradient(circle at 85% 75%, rgba(255, 192, 203, 0.75) 0%, transparent 50%);
+}
+
+.dashboard-card {
+  background: var(--color-card);
+  border: 1.5px solid var(--color-card-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 44px 40px 36px;
+  width: 100%;
+  max-width: 520px;
+  animation: slideUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Header dashboard */
+.dash-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.dash-avatar {
+  font-size: 3.5rem;
+  margin-bottom: 12px;
+  display: block;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.08); }
+}
+
+.dash-greeting {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  color: var(--color-primary);
+  margin-bottom: 8px;
+  text-shadow: 0 2px 8px rgba(231, 84, 128, 0.2);
+}
+
+.dash-sub {
+  font-size: 0.95rem;
+  color: var(--color-text-light);
+  font-weight: 500;
+}
+
+/* Konten dashboard — card items */
+.dash-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.dash-card-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--color-white);
+  border: 1.5px solid var(--color-card-border);
+  border-radius: 16px;
+  padding: 16px 20px;
+  transition: var(--transition);
+}
+
+.dash-card-item:hover {
+  transform: translateX(4px);
+  border-color: var(--color-primary);
+  box-shadow: 0 4px 14px rgba(231, 84, 128, 0.12);
+}
+
+.dash-card-icon {
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.dash-card-item h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 3px;
+}
+
+.dash-card-item p {
+  font-size: 0.85rem;
+  color: var(--color-text-light);
+  line-height: 1.4;
+}
+
+/* Logout button */
+.btn-logout {
+  width: 100%;
+  padding: 13px 24px;
+  background: var(--color-white);
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-btn);
+  font-family: var(--font-main);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: var(--transition);
+}
+
+.btn-logout:hover {
+  background: var(--color-primary);
+  color: var(--color-white);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-btn);
+}
+
+/* =============================================
+   Responsive — Mobile
+   ============================================= */
+@media (max-width: 480px) {
+  .login-card,
+  .dashboard-card {
+    padding: 32px 24px 28px;
+    border-radius: 20px;
+  }
+
+  .welcome-title {
+    font-size: 1.3rem;
+  }
+
+  .lang-switcher {
+    top: 12px;
+    right: 12px;
+  }
+
+  .lang-btn {
+    padding: 5px 10px;
+    font-size: 0.75rem;
+  }
+
+  .page-wrapper {
+    padding: 70px 16px 32px;
+  }
+}
+
+/* =============================================
+   Dashboard Card — Clickable variant
+   ============================================= */
+.dash-card-clickable {
+  cursor: pointer;
+  position: relative;
+}
+
+.dash-card-clickable:hover {
+  background: var(--color-primary-light);
+  border-color: var(--color-primary);
+  box-shadow: 0 6px 20px rgba(231, 84, 128, 0.18);
+  transform: translateX(6px);
+}
+
+.dash-card-clickable:focus-visible {
+  outline: 2.5px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.dash-card-text {
+  flex: 1;
+}
+
+.dash-card-arrow {
+  font-size: 1.1rem;
+  color: var(--color-primary);
+  font-weight: 700;
+  transition: transform var(--transition);
+  flex-shrink: 0;
+  margin-left: 4px;
+}
+
+.dash-card-clickable:hover .dash-card-arrow {
+  transform: translateX(5px);
+}
+
+/* =============================================
+   Modal — Overlay
+   ============================================= */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(90, 45, 63, 0.35);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* =============================================
+   Modal — Box
+   ============================================= */
+.modal-box {
+  background: var(--color-card);
+  border: 1.5px solid var(--color-card-border);
+  border-radius: 28px;
+  box-shadow: 0 20px 60px rgba(231, 84, 128, 0.25), 0 4px 16px rgba(90, 45, 63, 0.15);
+  padding: 40px 36px 32px;
+  width: 100%;
+  max-width: 460px;
+  position: relative;
+  transform: scale(0.88) translateY(24px);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.modal-overlay.open .modal-box {
+  transform: scale(1) translateY(0);
+}
+
+/* Tombol silang tutup */
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  color: var(--color-text-light);
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: var(--transition);
+}
+
+.modal-close:hover {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+/* Header modal */
+.modal-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.modal-emoji {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 10px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--color-primary);
+  margin-bottom: 8px;
+  text-shadow: 0 2px 8px rgba(231, 84, 128, 0.2);
+}
+
+.modal-hearts {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  font-size: 1.1rem;
+}
+
+.modal-hearts span {
+  animation: floatDeco 3s ease-in-out infinite;
+}
+.modal-hearts span:nth-child(2) { animation-delay: 0.6s; }
+.modal-hearts span:nth-child(3) { animation-delay: 1.2s; }
+
+/* Body modal — isi pesan */
+.modal-body {
+  background: var(--color-white);
+  border: 1.5px solid var(--color-card-border);
+  border-radius: 16px;
+  padding: 20px 22px;
+  margin-bottom: 20px;
+  max-height: 260px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-primary) transparent;
+}
+
+.modal-body::-webkit-scrollbar {
+  width: 4px;
+}
+
+.modal-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 4px;
+}
+
+.modal-message {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-text);
+  line-height: 1.75;
+  margin-bottom: 14px;
+}
+
+.modal-message:last-child {
+  margin-bottom: 0;
+}
+
+.modal-message--love {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--color-primary);
+  text-align: center;
+  padding-top: 12px;
+  border-top: 1px dashed var(--color-card-border);
+}
+
+/* Footer modal */
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal-from {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-light);
+  font-style: italic;
+}
+
+.modal-btn-close {
+  padding: 11px 22px;
+  background: linear-gradient(135deg, var(--color-primary), #f06292);
+  color: var(--color-white);
+  border: none;
+  border-radius: var(--radius-btn);
+  font-family: var(--font-main);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-btn);
+  transition: var(--transition);
+}
+
+.modal-btn-close:hover {
+  background: linear-gradient(135deg, var(--color-primary-hover), var(--color-primary));
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(231, 84, 128, 0.45);
+}
+
+/* Responsive modal */
+@media (max-width: 480px) {
+  .modal-box {
+    padding: 32px 22px 26px;
+    border-radius: 22px;
+  }
+
+  .modal-footer {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .modal-btn-close {
+    width: 100%;
+  }
+}
+
+/* =============================================
+   Modal Gallery — box override
+   ============================================= */
+.modal-box--gallery {
+  max-width: 540px;
+  padding: 36px 28px 28px;
+}
+
+/* =============================================
+   Gallery Grid
+   ============================================= */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 4px;
+  max-height: 340px;
+  overflow-y: auto;
+  padding-right: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-primary) transparent;
+}
+
+.gallery-grid::-webkit-scrollbar { width: 4px; }
+.gallery-grid::-webkit-scrollbar-thumb { background: var(--color-primary); border-radius: 4px; }
+
+.gallery-item {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid var(--color-card-border);
+  transition: var(--transition);
+}
+
+.gallery-item:hover {
+  border-color: var(--color-primary);
+  transform: scale(1.04);
+  box-shadow: 0 4px 16px rgba(231, 84, 128, 0.25);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.08);
+}
+
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(231, 84, 128, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.gallery-item:hover .gallery-overlay {
+  opacity: 1;
+}
+
+/* =============================================
+   Lightbox
+   ============================================= */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: rgba(20, 5, 10, 0.92);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.lightbox.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  background: rgba(255,255,255,0.12);
+  border: none;
+  color: #fff;
+  font-size: 1.3rem;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.lightbox-close:hover {
+  background: var(--color-primary);
+}
+
+.lightbox-img-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: min(90vw, 420px);
+}
+
+.lightbox-img {
+  width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  border-radius: 16px;
+  box-shadow: 0 8px 40px rgba(231, 84, 128, 0.3);
+  transform: scale(0.92);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.lightbox.open .lightbox-img {
+  transform: scale(1);
+}
+
+.lightbox-caption {
+  color: rgba(255,255,255,0.75);
+  font-size: 0.85rem;
+  font-family: var(--font-main);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.lightbox-nav {
+  background: rgba(255,255,255,0.12);
+  border: none;
+  color: #fff;
+  font-size: 2.4rem;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.lightbox-nav:hover {
+  background: var(--color-primary);
+  transform: scale(1.1);
+}
+
+/* Responsive galeri */
+@media (max-width: 480px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    max-height: 280px;
+  }
+
+  .modal-box--gallery {
+    padding: 28px 16px 24px;
+  }
+
+  .lightbox-nav {
+    width: 38px;
+    height: 38px;
+    font-size: 1.8rem;
+  }
+}
